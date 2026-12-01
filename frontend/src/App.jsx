@@ -7,8 +7,10 @@ import {
   RefreshCw,
   CheckCircle2,
   TrendingUp,
-  TrendingDown
+  TrendingDown,
+  BookOpen
 } from 'lucide-react';
+import ModelOverviewPage from './ModelOverviewPage';
 import './App.css';
 
 // Helper: Dapatkan tanggal hari ini dalam format YYYY-MM-DD menurut waktu lokal peramban (tanpa toISOString)
@@ -202,6 +204,9 @@ const RentangVisualBar = ({ item, isH67 }) => {
 };
 
 export default function App() {
+  const [activePage, setActivePage] = useState(() =>
+    window.location.hash === '#paparan' ? 'paparan' : 'pantauan'
+  );
   const [meta, setMeta] = useState(null);
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedKomoditas, setSelectedKomoditas] = useState('semua');
@@ -209,6 +214,30 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [metaLoading, setMetaLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const switchPage = (page) => {
+    setActivePage(page);
+    const targetHash = page === 'paparan' ? '#paparan' : '#';
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash === '#' ? window.location.pathname : targetHash);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActivePage(window.location.hash === '#paparan' ? 'paparan' : 'pantauan');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleTryDemo = (tanggal) => {
+    setSelectedDate(tanggal);
+    setSelectedKomoditas('semua');
+    switchPage('pantauan');
+    fetchPrediksi(tanggal, 'semua');
+  };
 
   // 1. Muat metadata saat start
   useEffect(() => {
@@ -288,18 +317,46 @@ export default function App() {
           Gambar pasar terang dengan lapisan biru tipis di atas (10-15%),
           makin ke bawah makin menyatu dengan latar biru.
           ==================================================================== */}
-      <header className="hero-section">
+      <header className={`hero-section ${activePage === 'paparan' ? 'hero-compact' : ''}`}>
         <img
           src="/img/pasar.jpg"
           alt="Suasana Pasar Tradisional Kota Padang"
           className="hero-bg-img"
         />
         <div className="hero-gradient-overlay" />
+
+        {/* NAVIGASI HALAMAN DI BAGIAN ATAS HERO (SEJAJAR 1200PX) */}
+        <nav className="hero-top-nav" aria-label="Navigasi Utama">
+          <span className="nav-brand-badge">PIHPS Kota Padang · SARIMAX</span>
+          <div className="nav-page-links">
+            <button
+              type="button"
+              className={`nav-page-btn ${activePage === 'pantauan' ? 'active' : ''}`}
+              onClick={() => switchPage('pantauan')}
+            >
+              <Calendar size={15} /> Papan Pantauan
+            </button>
+            <button
+              type="button"
+              className={`nav-page-btn ${activePage === 'paparan' ? 'active' : ''}`}
+              onClick={() => switchPage('paparan')}
+            >
+              <BookOpen size={15} /> Paparan &amp; Metodologi
+            </button>
+          </div>
+        </nav>
+
         <div className="hero-content">
           <div className="hero-text-block">
-            <h1 className="market-title">Papan Pantauan & Prediksi Harga Pangan</h1>
+            <h1 className="market-title">
+              {activePage === 'paparan'
+                ? 'Metodologi & Evaluasi Model SARIMAX'
+                : 'Papan Pantauan & Prediksi Harga Pangan'}
+            </h1>
             <p className="market-subtitle">
-              Harga pangan harian Kota Padang (PIHPS) dan perkiraan ke depan.
+              {activePage === 'paparan'
+                ? 'Kerangka konseptual, metodologi peramalan deret waktu, validasi empiris, dan arsitektur sistem.'
+                : 'Harga pangan harian Kota Padang (PIHPS) dan perkiraan ke depan.'}
             </p>
             {meta?.data_terakhir && (
               <p className="latest-data-text">
@@ -315,6 +372,13 @@ export default function App() {
           ==================================================================== */}
       <main className="main-content">
         <div className="content-inner">
+          {activePage === 'paparan' ? (
+            <ModelOverviewPage
+              onTryDemo={handleTryDemo}
+              onBackToHome={() => switchPage('pantauan')}
+            />
+          ) : (
+            <>
           {/* FORM PENCARIAN BERGAYA SLIP / STRIP NOTA RAPAT */}
           <section className="nota-slip-control">
                 <form onSubmit={handleSubmit} className="nota-form">
@@ -565,6 +629,8 @@ export default function App() {
                   })}
                 </section>
               )}
+            </>
+          )}
 
           {/* FOOTER INFORMASI */}
           <footer className="market-footer">
@@ -577,10 +643,17 @@ export default function App() {
                 </p>
               </div>
               <div className="footer-col">
-                <h3 className="footer-title">Metode & Keterbatasan</h3>
+                <h3 className="footer-title">Metode &amp; Keterbatasan</h3>
                 <p className="footer-desc">
                   Model deret waktu SARIMAX harian. Prediksi h67+ bersifat indikatif
-                  arah rata-rata historis tanpa interval terkalibrasi.
+                  arah rata-rata historis tanpa interval terkalibrasi.{' '}
+                  <button
+                    type="button"
+                    className="footer-inline-link"
+                    onClick={() => switchPage(activePage === 'paparan' ? 'pantauan' : 'paparan')}
+                  >
+                    {activePage === 'paparan' ? '← Kembali ke Papan Pantauan' : 'Baca paparan lengkap →'}
+                  </button>
                 </p>
               </div>
             </div>
