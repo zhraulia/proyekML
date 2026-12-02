@@ -27,66 +27,66 @@ import {
 } from 'lucide-react';
 
 const SECTIONS = [
-  { id: 'masalah', num: '01', short: 'Latar Masalah', chapter: 'Pendahuluan', title: 'Rumusan Permasalahan', subtitle: 'Urgensi kuantifikasi proyeksi dan ketidakpastian harga komoditas pangan', Icon: AlertTriangle },
-  { id: 'tujuan', num: '02', short: 'Tujuan', chapter: 'Objektif Riset', title: 'Tujuan Penelitian', subtitle: 'Sasaran metodologis, validasi empiris, dan implementasi sistem', Icon: Target },
-  { id: 'solusi', num: '03', short: 'Arsitektur', chapter: 'Desain Sistem', title: 'Arsitektur Solusi yang Dikembangkan', subtitle: 'Dekupling proses pelatihan model dan penyajian layanan (Offline Training, Online Serving)', Icon: Layers },
-  { id: 'metode', num: '04', short: 'Metodologi', chapter: 'Kerangka Pemodelan', title: 'Metodologi Machine Learning', subtitle: 'Karakteristik stokastik data, prapemrosesan kausal, formulasi SARIMAX, dan prosedur seleksi', Icon: Cpu },
-  { id: 'evaluasi', num: '05', short: 'Evaluasi', chapter: 'Pengujian Empiris', title: 'Evaluasi & Kalibrasi Empiris', subtitle: 'Benchmark naive baseline, uji arah musiman, diagnostik residual, dan kalibrasi interval 2026', Icon: BarChart3 },
-  { id: 'demo', num: '06', short: 'Implementasi', chapter: 'Operasional Sistem', title: 'Implementasi & Skenario Sistem', subtitle: 'Integrasi artefak model ke REST API beserta verifikasi skenario operasional', Icon: Play },
-  { id: 'manfaat', num: '07', short: 'Implikasi', chapter: 'Diskusi & Batasan', title: 'Implikasi Praktis & Keterbatasan Ilmiah', subtitle: 'Manfaat bagi pemangku kepentingan serta batasan metodologis penelitian', Icon: Users },
-  { id: 'kesimpulan', num: '08', short: 'Kesimpulan', chapter: 'Penutup', title: 'Kesimpulan & Arah Pengembangan', subtitle: 'Sintesis temuan utama dan agenda riset selanjutnya', Icon: CheckCircle2 },
+  { id: 'masalah', num: '01', short: 'Latar Masalah', chapter: 'Pendahuluan', title: 'Latar Belakang & Rumusan Masalah', subtitle: 'Mengapa prediksi harga komoditas pangan penting?', Icon: AlertTriangle },
+  { id: 'tujuan', num: '02', short: 'Tujuan', chapter: 'Tujuan Riset', title: 'Tujuan Penelitian', subtitle: 'Apa yang ingin dicapai, diuji, dan dihadirkan melalui sistem ini', Icon: Target },
+  { id: 'solusi', num: '03', short: 'Arsitektur', chapter: 'Rancangan Sistem', title: 'Bagaimana Sistem Ini Dibangun', subtitle: 'Pemisahan antara proses pelatihan model di awal dan layanan web agar cepat dan konsisten', Icon: Layers },
+  { id: 'metode', num: '04', short: 'Metodologi', chapter: 'Cara Kerja Model', title: 'Cara Kerja Prediksi Harga (SARIMAX)', subtitle: 'Karakteristik data harga, penyiapan data bersih, konsep model SARIMAX, dan pemilihan model terbaik', Icon: Cpu },
+  { id: 'evaluasi', num: '05', short: 'Evaluasi', chapter: 'Pengujian Model', title: 'Evaluasi & Ukuran Ketidakpastian', subtitle: 'Menguji keandalan model terhadap pembanding sederhana (naive) serta mengukur rentang risikonya', Icon: BarChart3 },
+  { id: 'demo', num: '06', short: 'Implementasi', chapter: 'Penerapan Sistem', title: 'Implementasi & Contoh Penggunaan', subtitle: 'Alur penyajian hasil penelitian ke aplikasi web beserta lima skenario pengujian', Icon: Play },
+  { id: 'manfaat', num: '07', short: 'Implikasi', chapter: 'Manfaat & Batasan', title: 'Manfaat Sistem & Keterbatasan Penelitian', subtitle: 'Manfaat nyata bagi pengguna serta hal-hal yang belum dapat dicakup oleh penelitian ini', Icon: Users },
+  { id: 'kesimpulan', num: '08', short: 'Kesimpulan', chapter: 'Penutup', title: 'Kesimpulan & Pengembangan Lanjutan', subtitle: 'Rangkuman temuan utama dan saran perbaikan di masa mendatang', Icon: CheckCircle2 },
 ];
 
 const PROBLEM_ITEMS = [
   {
-    code: 'M1 · Volatilitas Ekstrem',
-    title: 'Fluktuasi Tinggi & Asimetris',
+    code: 'M1 · Gejolak Harga',
+    title: 'Perubahan Harga yang Tajam dan Tidak Menentu',
     text: (
       <>
-        Komoditas hortikultura mengalami lonjakan tajam; pada periode observasi, Cabai Merah mencapai <strong>Rp116.250/kg</strong> dan Cabai Rawit menyentuh <strong>Rp107.500/kg</strong>.
+        Harga komoditas pertanian kerap melonjak tajam; selama periode data, Cabai Merah sempat mencapai <strong>Rp116.250/kg</strong> dan Cabai Rawit menyentuh <strong>Rp107.500/kg</strong>.
       </>
     ),
   },
   {
-    code: 'M2 · Risiko Keputusan',
-    title: 'Ketidakpastian Perencanaan',
-    text: 'Pelaku pasar, konsumen, dan pemangku kebijakan membutuhkan rujukan kuantitatif yang terukur untuk merencanakan pengadaan stok dan intervensi stabilisasi harga.',
+    code: 'M2 · Risiko Perencanaan',
+    title: 'Sulit Memperkirakan Kebutuhan dan Persediaan',
+    text: 'Pelaku pasar, masyarakat, dan pemerintah membutuhkan acuan angka yang jelas untuk merencanakan stok barang dan langkah pengendalian harga.',
   },
   {
-    code: 'M3 · Kesenjangan Data',
-    title: 'Sifat Historis Deskriptif',
-    text: 'Tabel harga harian PIHPS bersifat retrospektif dan belum menyajikan estimasi prospektif beserta ukuran risiko penyimpangannya.',
+    code: 'M3 · Keterbatasan Data',
+    title: 'Data Harga Hanya Menampilkan Kondisi Masa Lalu',
+    text: 'Tabel harga harian PIHPS hanya mencatat harga yang sudah terjadi dan belum menyediakan perkiraan ke depan beserta ukuran risiko penyimpangannya.',
   },
 ];
 
 const GOAL_ITEMS = [
   {
     step: 'Tujuan 01',
-    title: 'Pemodelan Deret Waktu Multikomoditas',
+    title: 'Membangun Model Prediksi 5 Komoditas',
     Icon: LineChart,
     desc: (
       <>
-        Mengonstruksi model peramalan harian untuk <strong>5 komoditas strategis</strong> Kota Padang: Daging Ayam, Bawang Merah, Bawang Putih, Cabai Merah, dan Cabai Rawit.
+        Menyusun model peramalan harga harian untuk <strong>5 bahan pokok utama</strong> di Kota Padang: Daging Ayam, Bawang Merah, Bawang Putih, Cabai Merah, dan Cabai Rawit.
       </>
     ),
   },
   {
     step: 'Tujuan 02',
-    title: 'Evaluasi Objektif Berbasis Baseline',
+    title: 'Menguji Keandalan Model Secara Jujur',
     Icon: Scale,
     desc: (
       <>
-        Mengukur kinerja generalisasi model secara kausal terhadap pembanding sederhana (<em>naive persistence baseline</em>) tanpa klaim keunggulan yang tidak terdukung bukti statistik.
+        Membandingkan hasil model secara adil terhadap patokan paling sederhana (<em>naive baseline</em>, yaitu menganggap harga ke depan sama dengan harga terakhir) tanpa mengklaim keunggulan yang tidak terbukti.
       </>
     ),
   },
   {
     step: 'Tujuan 03',
-    title: 'Operasionalisasi pada Sistem Web',
+    title: 'Menyajikan Hasil di Aplikasi Web',
     Icon: Globe,
     desc: (
       <>
-        Mengintegrasikan hasil model terkunci dan interval ketidakpastian empiris ke dalam <strong>arsitektur aplikasi web</strong> yang transparan dan mudah diakses.
+        Menghadirkan hasil prediksi terkunci beserta rentang ketidakpastiannya ke dalam <strong>sistem web</strong> yang transparan dan mudah diakses siapa saja.
       </>
     ),
   },
@@ -94,54 +94,50 @@ const GOAL_ITEMS = [
 
 const ARCHITECTURE_ROWS = [
   {
-    komponen: 'Pipeline Pemodelan',
+    komponen: 'Proses Pemodelan (Offline)',
     stack: ['Python', 'pandas', 'statsmodels', '22 sel'],
-    peran: 'Prapemrosesan kausal, uji stasioneritas, grid search 1.200 model, kalibrasi interval empiris, dan ekspor artefak terkunci.',
+    peran: 'Membersihkan data sesuai urutan waktu, menguji kestabilan data, menyaring 1.200 kandidat model, menghitung rentang kesalahan, dan menyimpan hasil prediksi final.',
   },
   {
-    komponen: 'Backend Layanan API',
+    komponen: 'Server Backend (API)',
     stack: ['Python 3.13', 'Flask', '24 uji pytest'],
     peran: (
       <>
-        Penegakan validasi integritas saat startup, penyediaan endpoint REST, dan pemusatan logika bisnis (<em>single source of truth</em>).
+        Memeriksa kelengkapan data saat server aktif, menyediakan jalur pengambilan data (API), dan menjalankan seluruh aturan tanggal di satu tempat (<em>single source of truth</em>).
       </>
     ),
   },
   {
-    komponen: 'Antarmuka Pengguna',
+    komponen: 'Tampilan Pengguna (Web)',
     stack: ['React 19', 'Vite'],
-    peran: (
-      <>
-        Lapisan presentasi (<em>presentation layer</em>) untuk kueri tanggal, komparasi 2026, serta visualisasi rentang ketidakpastian.
-      </>
-    ),
+    peran: 'Menampilkan halaman web interaktif untuk memilih tanggal, membandingkan prediksi dengan data aktual 2026, serta melihat visualisasi rentang harga.',
   },
 ];
 
 const EMPIRICAL_TRAITS = [
   {
     stat: '80,2%',
-    statNote: 'hari tanpa perubahan (Bawang Putih)',
-    title: '1. Persistensi Harga (Price Stickiness)',
+    statNote: 'hari dengan harga tetap (Bawang Putih)',
+    title: '1. Harga Sering Bertahan Tetap (Sticky)',
     desc: (
       <>
-        Proporsi perubahan harian bernilai nol sangat dominan: Bawang Putih <strong>80,2%</strong>, Bawang Merah <strong>52,0%</strong>, dan Daging Ayam <strong>50,1%</strong>.
+        Pada banyak hari kerja, harga sama sekali tidak berubah dari hari sebelumnya: Bawang Putih <strong>80,2%</strong>, Bawang Merah <strong>52,0%</strong>, dan Daging Ayam <strong>50,1%</strong>.
       </>
     ),
   },
   {
     stat: '1,5–2,5×',
-    statNote: 'magnitudo |Δlog| hari Senin',
-    title: '2. Heteroskedastisitas Mingguan (Monday Effect)',
-    desc: 'Magnitudo perubahan absolut pada hari Senin tercatat 1,5–2,5 kali lebih besar dibandingkan hari kerja lainnya.',
+    statNote: 'perubahan harga pada hari Senin',
+    title: '2. Lonjakan Awal Pekan (Monday Effect)',
+    desc: 'Besarnya perubahan harga pada hari Senin tercatat 1,5 hingga 2,5 kali lebih tinggi dibandingkan hari kerja lainnya.',
   },
   {
     stat: 'CV 38,7%',
     statNote: 'tertinggi (Cabai Merah) vs 9,9% (Ayam)',
-    title: '3. Disparitas Dispersi Antar-Komoditas',
+    title: '3. Tingkat Gejolak Harga Berbeda-beda',
     desc: (
       <>
-        Berdasarkan koefisien variasi, Cabai Merah berdispersi tertinggi (<strong>CV 38,7%</strong>) sedangkan Daging Ayam paling stabil (<strong>CV 9,9%</strong>).
+        Berdasarkan ukuran sebaran relatif harga (koefisien variasi), Cabai Merah bergejolak paling tinggi (<strong>38,7%</strong>) sedangkan Daging Ayam paling stabil (<strong>9,9%</strong>).
       </>
     ),
   },
@@ -149,34 +145,34 @@ const EMPIRICAL_TRAITS = [
 
 const DATA_PARTITIONS = [
   {
-    name: 'Training Set',
+    name: 'Data Latih (Training)',
     short: 'Training',
     flexWeight: 825,
     range: '3 Jan 2022 – 28 Feb 2025',
     size: '825 hari kerja (79,1%)',
-    role: 'Eksplorasi data, uji stasioneritas, seleksi grid, dan estimasi awal',
+    role: 'Mempelajari pola data, menguji kestabilan, menyaring kandidat, dan memilih model terbaik',
     tone: 'train',
   },
   {
-    name: 'Testing Set',
+    name: 'Data Uji (Testing 2025)',
     short: 'Testing 2025',
     flexWeight: 218,
     range: '3 Mar – 31 Des 2025',
     size: '218 hari kerja (20,9%)',
     role: (
       <>
-        Evaluasi formal sekali buka (<em>hold-out test</em>) tanpa penyetelan ulang
+        Pengujian resmi satu kali (<em>hold-out test</em>) tanpa mengubah pengaturan model lagi
       </>
     ),
     tone: 'test',
   },
   {
-    name: 'Out-of-Sample 2026',
+    name: 'Uji Data Baru 2026',
     short: 'Validasi 2026',
     flexWeight: 231,
     range: '1 Jan – 19 Nov 2026',
     size: '231 hari kerja',
-    role: 'Uji ketahanan prospektif dan kalibrasi empiris interval ketidakpastian',
+    role: 'Menguji ketahanan model pada data nyata tahun 2026 dan ketepatan rentang perkiraan',
     tone: 'val2026',
   },
 ];
@@ -185,101 +181,101 @@ const FINAL_MODELS = [
   {
     key: 'ayam',
     name: 'Daging Ayam',
-    spec: 'ARIMA(1,1,1) tanpa eksogen',
-    transform: 'Level ÷ 1.000',
-    behavior: 'Random Walk (d = 1)',
+    spec: 'ARIMA(1,1,1) tanpa faktor luar',
+    transform: 'Harga ÷ 1.000',
+    behavior: 'Mengikuti Harga Terakhir (d = 1)',
     behaviorTone: 'neutral',
-    dynamics: 'Konvergen mendatar di sekitar level terakhir (~Rp44,6 ribu)',
+    dynamics: 'Prediksi cepat mendatar di sekitar level harga terakhir (~Rp44,6 ribu)',
   },
   {
     key: 'bawang-merah',
     name: 'Bawang Merah',
-    spec: 'ARIMA(1,1,0) tanpa eksogen',
-    transform: 'Level ÷ 1.000',
-    behavior: 'Random Walk (d = 1)',
+    spec: 'ARIMA(1,1,0) tanpa faktor luar',
+    transform: 'Harga ÷ 1.000',
+    behavior: 'Mengikuti Harga Terakhir (d = 1)',
     behaviorTone: 'neutral',
-    dynamics: 'Konvergen cepat mendekati level terakhir (~Rp35,1 ribu)',
+    dynamics: 'Prediksi cepat mendatar mendekati level harga terakhir (~Rp35,1 ribu)',
   },
   {
     key: 'bawang-putih',
     name: 'Bawang Putih',
-    spec: 'ARIMA(0,1,0) + dummy Ramadan/Lebaran',
-    transform: 'Log',
-    behavior: 'Ekuivalen Naive',
+    spec: 'ARIMA(0,1,0) + penanda Ramadan/Lebaran',
+    transform: 'Logaritma (Log)',
+    behavior: 'Setara Naive',
     behaviorTone: 'neutral',
-    dynamics: 'Koefisien eksogen mendekati nol → ekuivalen dengan proses random walk',
+    dynamics: 'Pengaruh hari besar hampir nol → hasilnya sama seperti harga terakhir (random walk)',
   },
   {
     key: 'cabai-merah',
     name: 'Cabai Merah',
-    spec: 'AR(1), d=0 tanpa eksogen',
-    transform: 'Log',
-    behavior: 'Mean Reversion (d = 0)',
+    spec: 'AR(1), d=0 tanpa faktor luar',
+    transform: 'Logaritma (Log)',
+    behavior: 'Kembali ke Rata-Rata (d = 0)',
     behaviorTone: 'accent',
-    dynamics: 'Proses stasioner dengan reversi menuju rata-rata historis (~Rp46,4 ribu)',
+    dynamics: 'Harga stabil di kisaran wajar sehingga prediksi perlahan ditarik ke rata-rata historis (~Rp46,4 ribu)',
   },
   {
     key: 'cabai-rawit',
     name: 'Cabai Rawit',
-    spec: 'AR(1), d=0 tanpa eksogen',
-    transform: 'Log',
-    behavior: 'Mean Reversion (d = 0)',
+    spec: 'AR(1), d=0 tanpa faktor luar',
+    transform: 'Logaritma (Log)',
+    behavior: 'Kembali ke Rata-Rata (d = 0)',
     behaviorTone: 'accent',
-    dynamics: 'Proses stasioner dengan reversi menuju rata-rata historis (~Rp41,2 ribu)',
+    dynamics: 'Harga stabil di kisaran wajar sehingga prediksi perlahan ditarik ke rata-rata historis (~Rp41,2 ribu)',
   },
 ];
 
 const RMAE_RESULTS = [
-  { key: 'ayam', name: 'Daging Ayam', train: '0,970', test2025: '1,052 ± 0,065', val2026: '0,938 ± 0,073', inference: 'Tidak signifikan vs naive' },
+  { key: 'ayam', name: 'Daging Ayam', train: '0,970', test2025: '1,052 ± 0,065', val2026: '0,938 ± 0,073', inference: 'Tidak berbeda nyata vs naive' },
   { key: 'bawang-merah', name: 'Bawang Merah', train: '0,998', test2025: '1,000 ± 0,008', val2026: '1,000 ± 0,019', inference: 'Setara naive' },
   { key: 'bawang-putih', name: 'Bawang Putih', train: '1,000', test2025: '1,000', val2026: '1,000', inference: 'Setara naive' },
-  { key: 'cabai-merah', name: 'Cabai Merah', train: '0,965', test2025: '0,938 ± 0,124', val2026: '0,992 ± 0,098', inference: 'Tidak signifikan vs naive' },
-  { key: 'cabai-rawit', name: 'Cabai Rawit', train: '0,951', test2025: '1,024 ± 0,063', val2026: '0,975 ± 0,106', inference: 'Tidak signifikan vs naive' },
+  { key: 'cabai-merah', name: 'Cabai Merah', train: '0,965', test2025: '0,938 ± 0,124', val2026: '0,992 ± 0,098', inference: 'Tidak berbeda nyata vs naive' },
+  { key: 'cabai-rawit', name: 'Cabai Rawit', train: '0,951', test2025: '1,024 ± 0,063', val2026: '0,975 ± 0,106', inference: 'Tidak berbeda nyata vs naive' },
 ];
 
 const CALIBRATION_ROWS = [
   { key: 'cabai-rawit', name: 'Cabai Rawit', apeShort: '14,8% / 40,1%', apeMed: '25,1% / 56,2%', covShort: 73.2, covMed: 83.5, covText: '73,2% / 83,5%', status: 'Mendekati target 80%', statusTone: 'ok' },
-  { key: 'cabai-merah', name: 'Cabai Merah', apeShort: '18,2% / 41,5%', apeMed: '25,8% / 51,0%', covShort: 90.8, covMed: 90.3, covText: '90,8% / 90,3%', status: 'Cenderung konservatif', statusTone: 'info' },
-  { key: 'bawang-merah', name: 'Bawang Merah', apeShort: '10,3% / 27,1%', apeMed: '18,3% / 50,0%', covShort: 91.4, covMed: 96.8, covText: '91,4% / 96,8%', status: 'Over-coverage', statusTone: 'info' },
+  { key: 'cabai-merah', name: 'Cabai Merah', apeShort: '18,2% / 41,5%', apeMed: '25,8% / 51,0%', covShort: 90.8, covMed: 90.3, covText: '90,8% / 90,3%', status: 'Sedikit lebih lebar (aman)', statusTone: 'info' },
+  { key: 'bawang-merah', name: 'Bawang Merah', apeShort: '10,3% / 27,1%', apeMed: '18,3% / 50,0%', covShort: 91.4, covMed: 96.8, covText: '91,4% / 96,8%', status: 'Terlalu lebar (Over-coverage)', statusTone: 'info' },
   { key: 'bawang-putih', name: 'Bawang Putih', apeShort: '2,2% / 8,2%', apeMed: '7,1% / 19,4%', covShort: 72.3, covMed: 62.5, covText: '72,3% / 62,5%', status: 'Sempit di horizon jauh', statusTone: 'warn' },
-  { key: 'ayam', name: 'Daging Ayam', apeShort: '3,8% / 12,0%', apeMed: '7,7% / 19,3%', covShort: 71.9, covMed: 49.1, covText: '71,9% / 49,1%', status: 'Under-coverage', statusTone: 'warn' },
+  { key: 'ayam', name: 'Daging Ayam', apeShort: '3,8% / 12,0%', apeMed: '7,7% / 19,3%', covShort: 71.9, covMed: 49.1, covText: '71,9% / 49,1%', status: 'Terlalu sempit (Under-coverage)', statusTone: 'warn' },
 ];
 
 const DEMO_SCENARIOS = [
   {
     no: 1,
     tanggal: '2025-12-31',
-    tag: 'Historis',
-    label: 'Periode Historis (31 Des 2025)',
-    tampilan: 'Menampilkan observasi harga aktual pada 5 komoditas tanpa proyeksi masa depan.',
+    tag: 'Data Lampau',
+    label: 'Tanggal Masa Lalu (31 Des 2025)',
+    tampilan: 'Menampilkan catatan harga asli 5 komoditas di pasar tanpa angka prediksi.',
   },
   {
     no: 2,
     tanggal: '2026-04-02',
-    tag: 'Validasi',
-    label: 'Evaluasi Out-of-Sample 2026 (2 Apr 2026)',
-    tampilan: 'Komparasi langsung antara harga aktual, prediksi titik model, interval empiris 50%/80%, dan deviasi galat.',
+    tag: 'Uji 2026',
+    label: 'Perbandingan Data Baru 2026 (2 Apr 2026)',
+    tampilan: 'Membandingkan langsung harga asli di pasar dengan prediksi awal model, rentang 50%/80%, dan selisihnya.',
   },
   {
     no: 3,
     tanggal: '2027-02-11',
     tag: 'Horizon h1–66',
-    label: 'Proyeksi Terkalibrasi h1–66 (11 Feb 2027)',
-    tampilan: 'Prediksi titik, baseline naive, interval ketidakpastian 50% & 80%, galat tipikal (median & P90), serta catatan peringatan.',
+    label: 'Prediksi dengan Rentang Terukur h1–66 (11 Feb 2027)',
+    tampilan: 'Menampilkan angka prediksi, patokan naive, rentang perkiraan 50% & 80%, galat umum (median & P90), serta catatan.',
   },
   {
     no: 4,
     tanggal: '2027-05-24',
     tag: 'Horizon h67+',
-    label: 'Proyeksi Indikatif h67+ (24 Mei 2027)',
-    tampilan: 'Proyeksi arah menuju rata-rata historis (status indikatif), pembanding naive, dan rentang persentil historis P10–P90.',
+    label: 'Prediksi Jangka Panjang h67+ (24 Mei 2027)',
+    tampilan: 'Menampilkan perkiraan arah menuju rata-rata harga lama (indikatif), patokan naive, dan batas wajar historis P10–P90.',
   },
   {
     no: 5,
     tanggal: '2026-11-21',
     tag: 'Aturan Hari Kerja',
-    label: 'Penanganan Akhir Pekan (Sabtu, 21 Nov 2026)',
-    tampilan: 'Penyelarasan otomatis ke hari kerja terakhir sebelumnya (Jumat, 20 Nov 2026) sesuai aturan bisnis backend.',
+    label: 'Penyesuaian Akhir Pekan (Sabtu, 21 Nov 2026)',
+    tampilan: 'Tanggal akhir pekan otomatis mundur ke hari kerja Jumat sebelumnya (20 Nov 2026) sesuai aturan sistem backend.',
   },
 ];
 
@@ -362,9 +358,9 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
       <section className="paparan-toolbar-card">
         <div className="paparan-toolbar-top">
           <div className="paparan-title-col">
-            <span className="paparan-kicker">Naskah Paparan Formal · Analisis Deret Waktu PIHPS</span>
+            <span className="paparan-kicker">Ringkasan Penelitian · Data Harga Harian PIHPS</span>
             <h2 className="paparan-heading">
-              Peramalan Harga Pangan Harian Kota Padang dengan Pendekatan SARIMAX
+              Prediksi Harga Pangan Harian Kota Padang dengan Model SARIMAX
             </h2>
           </div>
 
@@ -461,19 +457,19 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
 
           <div className="highlight-question-box">
             <div className="hq-header">
-              <span className="hq-eyebrow">Fokus Eksplorasi Kuantitatif</span>
-              <div className="hq-label">Dua Pertanyaan Penelitian Utama</div>
+              <span className="hq-eyebrow">Fokus Utama Penelitian</span>
+              <div className="hq-label">Dua Pertanyaan yang Ingin Dijawab</div>
             </div>
             <div className="hq-item">
               <span className="hq-badge">RQ1</span>
-              <span>Bagaimana estimasi prediksi titik (<em>point forecast</em>) lintasan harga komoditas di masa mendatang?</span>
+              <span>Berapa perkiraan harga komoditas pangan pada hari-hari kerja mendatang?</span>
             </div>
             <div className="hq-item">
               <span className="hq-badge">RQ2</span>
-              <span>Seberapa besar tingkat ketidakpastian (<em>prediction interval</em>) dan batas risiko galat pada estimasi tersebut?</span>
+              <span>Seberapa jauh kemungkinan hasil prediksi berbeda dari harga sebenarnya?</span>
             </div>
             <p className="hq-footer-note">
-              Menjawab keduanya secara bersamaan mencegah pengguna bertumpu pada satu angka ramalan deterministik semata.
+              Menjawab keduanya membantu pengguna agar tidak bergantung pada satu angka tebakan saja, tetapi juga memahami batas risikonya.
             </p>
           </div>
         </div>
@@ -503,11 +499,11 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
 
         <div className="flow-pipeline">
           {[
-            '01. Akuisisi Data PIHPS',
-            '02. Prapemrosesan Kausal',
-            '03. Seleksi & Optimasi',
-            '04. Validasi Out-of-Sample',
-            '05. Penyajian API & Web',
+            '01. Pengambilan Data PIHPS',
+            '02. Pembersihan Data',
+            '03. Pemilihan Model Terbaik',
+            '04. Pengujian Data Baru',
+            '05. Tampilan Web & API',
           ].map((label, i, arr) => (
             <React.Fragment key={label}>
               <div className={`flow-step ${i === arr.length - 1 ? 'flow-step-accent' : ''}`}>
@@ -522,9 +518,9 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
           <table className="paparan-table">
             <thead>
               <tr>
-                <th>Komponen</th>
-                <th>Stack Teknologi</th>
-                <th>Tanggung Jawab Konseptual</th>
+                <th>Bagian Sistem</th>
+                <th>Teknologi yang Dipakai</th>
+                <th>Tugas Utama</th>
               </tr>
             </thead>
             <tbody>
@@ -548,7 +544,7 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
         <div className="paparan-callout">
           <Info size={17} className="callout-icon" aria-hidden="true" />
           <span>
-            Desain sistem memisahkan komputasi pelatihan model (<em>offline training</em>) dari layanan aplikasi (<em>online serving</em>) untuk menjamin konsistensi reproduksibilitas dan latensi respons yang rendah.
+            Sistem memisahkan proses pelatihan model di awal (<em>offline training</em>) dari layanan aplikasi web (<em>online serving</em>) agar hasil selalu konsisten dan halaman merespons cepat.
           </span>
         </div>
       </section>
@@ -559,22 +555,22 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
 
         {/* 4.1 Karakteristik Empiris Dataset */}
         <div className="subblock">
-          <h4 className="subblock-title"><Database size={16} /> 4.1 Karakteristik Empiris Dataset PIHPS</h4>
+          <h4 className="subblock-title"><Database size={16} /> 4.1 Ciri Khas Data Harga Pangan PIHPS</h4>
           <div className="kpi-strip">
             <div className="kpi-box">
               <span className="kpi-label">Sumber Data</span>
               <span className="kpi-val">PIHPS Kota Padang</span>
             </div>
             <div className="kpi-box">
-              <span className="kpi-label">Frekuensi &amp; Unit</span>
+              <span className="kpi-label">Jadwal &amp; Satuan</span>
               <span className="kpi-val">Hari Kerja (Sen–Jum), Rp/kg</span>
             </div>
             <div className="kpi-box">
-              <span className="kpi-label">Rentang Temporal</span>
+              <span className="kpi-label">Periode Data</span>
               <span className="kpi-val">3 Jan 2022 – 19 Nov 2026</span>
             </div>
             <div className="kpi-box kpi-box-accent">
-              <span className="kpi-label">Total Observasi</span>
+              <span className="kpi-label">Jumlah Data</span>
               <span className="kpi-val">1.274 Hari Kerja</span>
             </div>
           </div>
@@ -595,41 +591,41 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
 
         {/* 4.2 Prapemrosesan Data */}
         <div className="subblock">
-          <h4 className="subblock-title"><ShieldCheck size={16} /> 4.2 Prapemrosesan Data &amp; Pencegahan Data Leakage</h4>
+          <h4 className="subblock-title"><ShieldCheck size={16} /> 4.2 Penyiapan Data &amp; Pencegahan Bocornya Data Masa Depan</h4>
           <div className="paparan-table-wrap">
             <table className="paparan-table">
               <thead>
                 <tr>
-                  <th>Tahap</th>
-                  <th>Keputusan Metodologis</th>
-                  <th>Landasan Teoretis &amp; Statistik</th>
+                  <th>Langkah</th>
+                  <th>Cara yang Dilakukan</th>
+                  <th>Alasan Pemilihan</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Reduksi Kolom Redundan</strong></td>
-                  <td>Imputasi deterministik 2 tanggal kosong dari sub-kolom identik, lalu eliminasi sub-kolom</td>
-                  <td>Menghapus kolinearitas sempurna (identik 100% pada 1.002 observasi) tanpa menghilangkan informasi valid.</td>
+                  <td><strong>Menghapus Kolom Ganda</strong></td>
+                  <td>Mengisi 2 tanggal kosong dari kolom sejenis yang identik, lalu menghapus kolom duplikat</td>
+                  <td>Menghindari data berulang (identik 100% pada 1.002 hari) tanpa membuang informasi yang dibutuhkan.</td>
                 </tr>
                 <tr>
-                  <td><strong>Imputasi Nilai Hilang (39–41 hari)</strong></td>
-                  <td><em>Forward fill</em> kausal + penambahan variabel indikator <code>diisi_ffill</code></td>
-                  <td>Menjaga sifat kausalitas temporal; metode interpolasi ditolak karena menimbulkan <em>look-ahead bias</em>.</td>
+                  <td><strong>Mengisi Data Kosong (39–41 hari)</strong></td>
+                  <td>Mengisi dengan harga hari kerja sebelumnya (<em>forward fill</em>) + penanda <code>diisi_ffill</code></td>
+                  <td>Menjaga urutan waktu secara alami; cara menyambung rata-rata ke depan ditolak karena membocorkan harga masa depan.</td>
                 </tr>
                 <tr>
-                  <td><strong>Rekayasa Fitur Kalender (Exogenous)</strong></td>
-                  <td>Variabel <em>dummy</em> biner untuk Ramadan, Lebaran (H-7..H-1), dan Iduladha</td>
-                  <td>Menangkap pergeseran siklikal kalender Hijriah (~11 hari/tahun) dengan partisi jendela yang saling lepas (<em>mutually exclusive</em>).</td>
+                  <td><strong>Penanda Hari Besar Keagamaan</strong></td>
+                  <td>Membuat penanda (<em>dummy</em>) 0/1 untuk Ramadan, Lebaran (H-7 s.d. H-1), dan Iduladha</td>
+                  <td>Menangkap pergeseran tanggal hari raya (~11 hari/tahun) dengan rentang waktu yang terpisah dan tidak tumpang tindih.</td>
                 </tr>
                 <tr>
-                  <td><strong>Transformasi &amp; Penskalaan</strong></td>
-                  <td>Logaritma natural (Bawang Putih, Cabai) &amp; skala linear ÷ 1.000 (Ayam, Bawang Merah)</td>
-                  <td>Stabilisasi varians (uji korelasi Spearman), menjamin domain prediksi positif, dan memperbaiki kondisi numerik optimasi MLE.</td>
+                  <td><strong>Penyesuaian Skala Angka</strong></td>
+                  <td>Mengubah ke logaritma (Bawang Putih, Cabai) &amp; skala dibagi 1.000 (Ayam, Bawang Merah)</td>
+                  <td>Menstabilkan gejolak angka, menjaga prediksi tidak bernilai negatif, dan memudahkan proses perhitungan model.</td>
                 </tr>
                 <tr>
-                  <td><strong>Partisi Data Temporal</strong></td>
-                  <td>Pemisahan kronologis berurutan (<em>time-based split</em>)</td>
-                  <td>Mempertahankan struktur autokorelasi dan mencegah kebocoran informasi masa depan ke fase pelatihan.</td>
+                  <td><strong>Pembagian Data Menurut Waktu</strong></td>
+                  <td>Memisahkan data berurutan dari waktu ke waktu (<em>time-based split</em>)</td>
+                  <td>Mempertahankan urutan kejadian alami dan mencegah model mencontek informasi masa depan saat berlatih.</td>
                 </tr>
               </tbody>
             </table>
@@ -638,7 +634,7 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
           {/* Visual Temporal Split Bar */}
           <div className="split-visual-wrap">
             <div className="split-visual-header">
-              <span>Proporsi Partisi Kronologis (1.274 Hari Kerja)</span>
+              <span>Pembagian Data Menurut Urutan Waktu (1.274 Hari Kerja)</span>
               <span>Jan 2022 ──────────▶ Nov 2026</span>
             </div>
             <div className="split-visual-bar" role="img" aria-label="Proporsi data Training 825 hari, Testing 218 hari, Validasi 2026 231 hari">
@@ -659,10 +655,10 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
             <table className="paparan-table">
               <thead>
                 <tr>
-                  <th>Partisi</th>
+                  <th>Kelompok Data</th>
                   <th>Rentang Waktu</th>
-                  <th>Ukuran Sampel</th>
-                  <th>Peran dalam Eksperimen</th>
+                  <th>Jumlah Data</th>
+                  <th>Peran dalam Penelitian</th>
                 </tr>
               </thead>
               <tbody>
@@ -685,51 +681,51 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
         {/* 4.3 Formulasi SARIMAX & 4.4 Corong Seleksi */}
         <div className="subblock two-col-layout">
           <div>
-            <h4 className="subblock-title">4.3 Formulasi Model: SARIMAX</h4>
+            <h4 className="subblock-title">4.3 Mengenal Model Prediksi: SARIMAX</h4>
             <div className="equation-banner" aria-label="Notasi Model SARIMAX">
               <code>SARIMAX(<em>p</em>, <em>d</em>, <em>q</em>) × (<em>P</em>, 0, <em>Q</em>)<sub>5</sub> + X<sub>t</sub></code>
             </div>
             <p className="subblock-desc">
-              Kerangka parametrik linear dipilih karena sesuai untuk ukuran sampel menengah (~1.000 observasi), memiliki interpretabilitas parameter yang jelas, dan terkontrol terhadap risiko <em>overfitting</em>.
+              Model statistik berbasis urutan waktu ini dipilih karena cocok untuk jumlah data menengah (~1.000 hari), mudah ditafsirkan, dan terhindar dari risiko terlalu menghafal data lama (<em>overfitting</em>).
             </p>
             <div className="paparan-table-wrap">
               <table className="paparan-table">
                 <thead>
                   <tr>
                     <th>Komponen</th>
-                    <th>Peran Matematis &amp; Konseptual</th>
+                    <th>Fungsinya dalam Prediksi Harga</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>AR (p)</strong></td><td>Ketergantungan linear terhadap nilai aktual pada <em>p</em> lag historis sebelumnya.</td></tr>
-                  <tr><td><strong>I (d)</strong></td><td>Orde diferensiasi (Δ<sup><em>d</em></sup><em>y</em><sub><em>t</em></sub>) untuk mencapai kondisi stasioneritas lemah berdasarkan uji ADF &amp; KPSS.</td></tr>
-                  <tr><td><strong>MA (q)</strong></td><td>Ketergantungan terhadap guncangan/galat stokastik (<em>innovations</em>) pada <em>q</em> periode lampau.</td></tr>
-                  <tr><td><strong>S (s=5)</strong></td><td>Struktur musiman periodik mingguan (siklus 5 hari kerja) melalui parameter (<em>P</em>, 0, <em>Q</em>)<sub>5</sub>.</td></tr>
-                  <tr><td><strong>X (Eksogen)</strong></td><td>Kovariat eksternal berupa matriks indikator kalender hari besar keagamaan.</td></tr>
+                  <tr><td><strong>AR (p)</strong></td><td>Melihat keterkaitan harga hari ini dengan harga pada <em>p</em> hari sebelumnya.</td></tr>
+                  <tr><td><strong>I (d)</strong></td><td>Menghitung selisih harga harian (<em>differencing</em>) agar pola data stabil sesuai uji ADF &amp; KPSS.</td></tr>
+                  <tr><td><strong>MA (q)</strong></td><td>Menyesuaikan prediksi berdasarkan selisih kesalahan pada <em>q</em> hari sebelumnya.</td></tr>
+                  <tr><td><strong>S (s=5)</strong></td><td>Mencoba menangkap pola berulang mingguan (siklus 5 hari kerja) lewat (<em>P</em>, 0, <em>Q</em>)<sub>5</sub>.</td></tr>
+                  <tr><td><strong>X (Faktor Luar)</strong></td><td>Menambahkan penanda kalender hari besar keagamaan (Ramadan, Lebaran, Iduladha).</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
           <div>
-            <h4 className="subblock-title"><Filter size={16} /> 4.4 Prosedur Seleksi &amp; Walk-Forward</h4>
+            <h4 className="subblock-title"><Filter size={16} /> 4.4 Proses Pemilihan Model (Walk-Forward)</h4>
             <p className="subblock-desc">
-              Pemilihan model menggunakan penyaringan dua tahap secara kausal untuk mencegah penyetelan berlebih (<em>over-tuning</em>).
+              Pemilihan model dilakukan bertahap sesuai urutan waktu agar model tidak disetel berlebihan hanya untuk mencocokkan data lama.
             </p>
             <div className="funnel-steps">
               <div className="funnel-step funnel-step-1">
-                <span className="funnel-badge">1. Ruang Pencarian · 1.200 Model</span>
-                <p>Kombinasi orde (<em>p</em>, <em>q</em>, <em>P</em>, <em>Q</em>) dengan batas kompleksitas <em>p</em> + <em>q</em> + <em>P</em> + <em>Q</em> ≤ 4, kandidat <em>d</em> ∈ {'{0, 1}'}, dan tiga skenario eksogen (M1, M2, M3).</p>
+                <span className="funnel-badge">1. Menguji 1.200 Kombinasi Model</span>
+                <p>Mencoba berbagai variasi (<em>p</em>, <em>q</em>, <em>P</em>, <em>Q</em>) dengan total maksimal 4, opsi selisih <em>d</em> ∈ {'{0, 1}'}, serta 3 skenario hari besar (M1, M2, M3).</p>
               </div>
               <div className="funnel-connector" aria-hidden="true">▼</div>
               <div className="funnel-step funnel-step-2">
-                <span className="funnel-badge">2. Penyaringan Tahap 1 · 164 Kandidat</span>
-                <p>Audit kelayakan numerik: konvergensi MLE, modulus akar karakteristik ≥ 1,01, uji bersarang (<em>nested likelihood</em>), lalu penyaringan via penalti informasi <strong>AIC/BIC</strong>.</p>
+                <span className="funnel-badge">2. Menyaring ke 164 Kandidat Sehat</span>
+                <p>Memastikan model berhasil dihitung tuntas, stabil (modulus akar ≥ 1,01), lolos uji perbandingan berjenjang, dan terpilih via nilai penalti <strong>AIC/BIC</strong>.</p>
               </div>
               <div className="funnel-connector" aria-hidden="true">▼</div>
               <div className="funnel-step funnel-step-3">
-                <span className="funnel-badge">3. Penyaringan Tahap 2 · 5 Model Final</span>
-                <p><strong>Validasi walk-forward 41 fold</strong> (jendela awal 400 hari, pergeseran 10 hari, horizon 22 hari) dengan <strong>One Standard Error Rule (1-SE)</strong> untuk prinsip parsimoni.</p>
+                <span className="funnel-badge">3. Pengujian Bergeser (41 Fold) → 5 Model Final</span>
+                <p><strong>Validasi walk-forward 41 tahap</strong> (mulai 400 hari, bergeser per 10 hari, prediksi 22 hari) dengan <strong>aturan 1-SE</strong> untuk memilih model paling sederhana yang setara.</p>
               </div>
             </div>
           </div>
@@ -737,16 +733,16 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
 
         {/* 4.5 Model Final */}
         <div className="subblock">
-          <h4 className="subblock-title">4.5 Spesifikasi Terkunci &amp; Dinamika Asimtotik Prediksi</h4>
+          <h4 className="subblock-title">4.5 Model Terpilih untuk Tiap Komoditas</h4>
           <div className="paparan-table-wrap">
             <table className="paparan-table">
               <thead>
                 <tr>
                   <th>Komoditas</th>
-                  <th>Spesifikasi Final</th>
-                  <th>Transformasi</th>
-                  <th>Perilaku Proses</th>
-                  <th>Dinamika Konvergensi Prediksi</th>
+                  <th>Model Final</th>
+                  <th>Penyesuaian Skala</th>
+                  <th>Sifat Pergerakan</th>
+                  <th>Arah Prediksi Jangka Panjang</th>
                 </tr>
               </thead>
               <tbody>
@@ -765,7 +761,7 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
             </table>
           </div>
           <p className="subblock-footnote">
-            <strong>Interpretasi teoretis:</strong> Pada proses terintegrasi (<em>d</em> = 1), seri mengikuti jalan acak (<em>random walk</em>) sehingga prediksi jangka panjang mendatar; sebaliknya pada proses stasioner (<em>d</em> = 0), mekanisme <em>mean reversion</em> menarik proyeksi ke ekuilibrium jangka panjang. Komponen musiman dan <em>dummy</em> hari besar tereliminasi karena keterbatasan jumlah peristiwa (3 kali per hari besar di data latih) serta percampuran efek dengan musim panen.
+            <strong>Penjelasan singkat:</strong> Pada komoditas yang memakai selisih harian (<em>d</em> = 1), prediksi jangka panjang cenderung datar mengikuti harga terakhir. Sebaliknya pada kedua cabai (<em>d</em> = 0), prediksi perlahan ditarik menuju rata-rata harga masa lalunya (<em>mean reversion</em>). Penanda hari besar tidak meningkatkan hasil karena jumlah kejadiannya baru 3 kali di data latih dan tercampur dengan musim panen.
           </p>
         </div>
       </section>
@@ -776,19 +772,19 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
 
         {/* 5.1 Evaluasi Titik */}
         <div className="subblock">
-          <h4 className="subblock-title"><Activity size={16} /> 5.1 Evaluasi Akurasi Titik terhadap Baseline Naive (h5 &amp; h22)</h4>
+          <h4 className="subblock-title"><Activity size={16} /> 5.1 Perbandingan Ketepatan terhadap Patokan Sederhana (Naive) pada h5 &amp; h22</h4>
           <p className="subblock-desc">
-            Pembanding utama adalah <em>naive persistence baseline</em> (<code>ŷ<sub>t+h</sub> = y<sub>t</sub></code>). Metrik evaluasi menggunakan rasio kesalahan absolut rata-rata <code>rMAE = MAE_model / MAE_naive</code>, dengan ambang signifikansi keunggulan statistik <code>skor &lt; 1 − SE</code>.
+            Pembanding utamanya adalah metode <em>naive</em> (menganggap harga ke depan sama dengan harga terakhir, <code>ŷ<sub>t+h</sub> = y<sub>t</sub></code>). Ukuran penilaiannya memakai rasio <code>rMAE = kesalahan model ÷ kesalahan naive</code>, dengan syarat model dianggap unggul jika <code>skor &lt; 1 − SE</code> (melampaui batas variasi acak).
           </p>
           <div className="paparan-table-wrap">
             <table className="paparan-table">
               <thead>
                 <tr>
                   <th>Komoditas</th>
-                  <th className="num-col">Validasi Training</th>
-                  <th className="num-col">Testing 2025</th>
-                  <th className="num-col">Validasi 2026</th>
-                  <th>Inferensi Statistik</th>
+                  <th className="num-col">Data Latih</th>
+                  <th className="num-col">Data Uji 2025</th>
+                  <th className="num-col">Data Uji 2026</th>
+                  <th>Hasil Uji</th>
                 </tr>
               </thead>
               <tbody>
@@ -805,32 +801,32 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
             </table>
           </div>
           <p className="subblock-footnote">
-            Seluruh skor rMAE berada pada interval <strong>0,938 – 1,052</strong>. Karena tidak ada komoditas yang memenuhi kriteria <code>skor &lt; 1 − SE</code>, disimpulkan secara objektif bahwa pada horizon jangka pendek (5 dan 22 hari kerja), akurasi prediksi titik model setara dengan <em>naive</em>.
+            Seluruh nilai rMAE berada di kisaran <strong>0,938 – 1,052</strong>. Karena tidak ada komoditas yang memenuhi batas <code>skor &lt; 1 − SE</code>, disimpulkan secara jujur bahwa untuk jangka pendek (5 dan 22 hari kerja), ketepatan angka prediksi model setara dengan <em>naive</em>.
           </p>
         </div>
 
         {/* 5.2 Nilai Tambah Substantif */}
         <div className="subblock">
-          <h4 className="subblock-title"><TrendingUp size={16} /> 5.2 Nilai Tambah Substantif Model</h4>
+          <h4 className="subblock-title"><TrendingUp size={16} /> 5.2 Keunggulan Nyata yang Tetap Dihasilkan Model</h4>
           <div className="three-col-notes">
             <div className="mini-note-card trait-card">
               <div className="trait-stat-row">
                 <span className="trait-stat-val">rMAE 0,57</span>
-                <span className="trait-stat-note">fixed-origin 2026 (Cabai Rawit)</span>
+                <span className="trait-stat-note">uji awal tahun 2026 (Cabai Rawit)</span>
               </div>
-              <strong>1. Kapabilitas Reversi Cabai (h23–66)</strong>
+              <strong>1. Arah Penurunan Harga Cabai (h23–66)</strong>
               <p>
-                Dari level awal <strong>Rp80.000</strong>, Cabai Rawit bereversi turun sesuai arah model (sempat ke <strong>Rp28.000–30.250</strong> pada April dan menutup di <strong>Rp57.250</strong>), mencapai rMAE <strong>0,57</strong> (Cabai Merah <strong>0,93</strong>).
+                Dari harga <strong>Rp80.000</strong> di awal 2026, Cabai Rawit bergerak turun sesuai arahan model (sempat ke <strong>Rp28.000–30.250</strong> pada April dan menutup di <strong>Rp57.250</strong>), mencapai rMAE <strong>0,57</strong> (Cabai Merah <strong>0,93</strong>).
               </p>
             </div>
             <div className="mini-note-card trait-card">
               <div className="trait-stat-row">
                 <span className="trait-stat-val">11 / 12</span>
-                <span className="trait-stat-note">hipotesis arah terbukti benar</span>
+                <span className="trait-stat-note">dugaan arah terbukti tepat</span>
               </div>
-              <strong>2. Konsistensi Uji Arah Musiman</strong>
+              <strong>2. Pola Arah Harga Saat Hari Besar</strong>
               <p>
-                Terkonfirmasi konsisten pada data baru 2025–2026 (kenaikan Daging Ayam menjelang Lebaran, kenaikan cabai menjelang Iduladha, serta moderasi selama Ramadan).
+                Pola perubahan arah pada data 2025–2026 konsisten: Daging Ayam naik jelang Lebaran, kedua cabai naik jelang Iduladha, serta harga melandai selama Ramadan.
               </p>
             </div>
             <div className="mini-note-card trait-card">
@@ -838,9 +834,9 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
                 <span className="trait-stat-val">50% &amp; 80%</span>
                 <span className="trait-stat-note">+ Galat Median &amp; P90</span>
               </div>
-              <strong>3. Kuantifikasi Risiko Non-Parametrik</strong>
+              <strong>3. Ukuran Risiko yang Jelas</strong>
               <p>
-                Menggantikan estimasi deterministik tunggal dengan interval ketidakpastian <strong>50% &amp; 80%</strong> serta indikator risiko ekor <strong>Galat Median &amp; P90</strong>.
+                Pengguna tidak hanya melihat satu angka prediksi, melainkan juga rentang perkiraan <strong>50% &amp; 80%</strong> serta ukuran penyimpangan umum <strong>Galat Median &amp; P90</strong>.
               </p>
             </div>
           </div>
@@ -848,25 +844,25 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
 
         {/* 5.3 Diagnostik Residual & Kalibrasi */}
         <div className="subblock">
-          <h4 className="subblock-title">5.3 Diagnostik Residual, Galat P90, &amp; Kalibrasi Interval 2026</h4>
+          <h4 className="subblock-title">5.3 Pemeriksaan Sisaan Kesalahan, Galat P90, &amp; Uji Rentang 2026</h4>
           <div className="diagnostic-alert-strip">
-            <span className="diag-chip">Jarque-Bera <em>p</em> = 0,0 (Non-Normal)</span>
-            <span className="diag-chip">Distribusi <em>Leptokurtic / Fat Tails</em></span>
-            <span className="diag-chip">Varians Senin 1,6–2,2× lebih tinggi</span>
+            <span className="diag-chip">Uji Normalitas Jarque-Bera <em>p</em> = 0,0 (Tidak Normal)</span>
+            <span className="diag-chip">Lonjakan Ekstrem Sering Terjadi (<em>Fat Tails</em>)</span>
+            <span className="diag-chip">Gejolak Senin 1,6–2,2× Lebih Besar</span>
           </div>
           <p className="subblock-desc">
-            Karena asumsi normalitas residual tidak terpenuhi, interval prediksi dikonstruksi secara <strong>empiris dari kuantil galat rolling-origin</strong> hingga horizon terkalibrasi <strong>66 hari kerja</strong> (~3 bulan), sedangkan horizon di atasnya bersifat indikatif berbasis rentang historis P10–P90.
+            Karena kesalahan prediksi tidak mengikuti kurva normal biasa, rentang perkiraan dibentuk langsung dari <strong>kumpulan kesalahan nyata pada pengujian bergeser</strong> hingga batas <strong>66 hari kerja</strong> (~3 bulan). Untuk jangka lebih panjang, sistem menampilkan rentang historis P10–P90 sebagai gambaran umum.
           </p>
           <div className="paparan-table-wrap">
             <table className="paparan-table">
               <thead>
                 <tr>
                   <th>Komoditas</th>
-                  <th className="num-col">Galat Median / P90 (h6–22)</th>
-                  <th className="num-col">Galat Median / P90 (h23–66)</th>
-                  <th className="num-col">Cakupan 80% di 2026</th>
-                  <th>Profil vs Target 80%</th>
-                  <th>Evaluasi Kalibrasi</th>
+                  <th className="num-col">Kesalahan Umum Median / P90 (h6–22)</th>
+                  <th className="num-col">Kesalahan Umum Median / P90 (h23–66)</th>
+                  <th className="num-col">Cakupan Rentang 80% di 2026</th>
+                  <th>Grafik vs Target 80%</th>
+                  <th>Hasil Evaluasi</th>
                 </tr>
               </thead>
               <tbody>
@@ -899,11 +895,11 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
 
         <div className="flow-pipeline compact-bottom">
           {[
-            'Notebook Eksperimen',
-            '3 Artefak Data (CSV & JSON)',
-            'Backend Flask (Validasi)',
-            'REST API',
-            'Antarmuka React',
+            'Notebook Riset',
+            '3 File Data (CSV & JSON)',
+            'Backend Flask (Aturan Bisnis)',
+            'Jalur Data (API)',
+            'Tampilan Web React',
           ].map((label, i, arr) => (
             <React.Fragment key={label}>
               <div className={`flow-step ${i === arr.length - 1 ? 'flow-step-accent' : ''}`}>
@@ -919,9 +915,9 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
             <thead>
               <tr>
                 <th>No</th>
-                <th>Skenario Operasional</th>
-                <th>Perilaku &amp; Keluaran Sistem</th>
-                <th>Simulasi Langsung</th>
+                <th>Skenario Pengujian</th>
+                <th>Tampilan &amp; Hasil pada Sistem</th>
+                <th>Coba Langsung</th>
               </tr>
             </thead>
             <tbody>
@@ -955,27 +951,27 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
 
         <div className="two-col-layout">
           <div>
-            <h4 className="subblock-title">Manfaat Aplikasi bagi Pemangku Kepentingan</h4>
+            <h4 className="subblock-title">Manfaat Sistem bagi Pengguna</h4>
             <div className="paparan-table-wrap">
               <table className="paparan-table">
                 <thead>
                   <tr>
-                    <th>Pemangku Kepentingan</th>
-                    <th>Implikasi Penggunaan</th>
+                    <th>Kelompok Pengguna</th>
+                    <th>Manfaat yang Diperoleh</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Konsumen &amp; Pedagang</strong></td>
-                    <td>Referensi arah kecenderungan dan batas kewajaran harga untuk perencanaan belanja dan manajemen persediaan, khususnya komoditas cabai.</td>
+                    <td><strong>Masyarakat &amp; Pedagang</strong></td>
+                    <td>Acuan arah harga dan batas kewajaran untuk membantu perencanaan belanja serta stok barang, khususnya komoditas cabai.</td>
                   </tr>
                   <tr>
-                    <td><strong>Pengambil Kebijakan Daerah</strong></td>
-                    <td>Instrumen pemantauan dini terhadap potensi volatilitas awal pekan serta dinamika harga menjelang hari besar keagamaan.</td>
+                    <td><strong>Pemerintah Daerah</strong></td>
+                    <td>Alat pantau awal terhadap gejolak harga di hari Senin serta pergerakan harga menjelang hari besar keagamaan.</td>
                   </tr>
                   <tr>
-                    <td><strong>Masyarakat Umum</strong></td>
-                    <td>Akses informasi analitik deret waktu secara langsung melalui antarmuka web tanpa prasyarat pemahaman statistik formal.</td>
+                    <td><strong>Pengguna Umum</strong></td>
+                    <td>Kemudahan membaca data dan perkiraan harga melalui halaman web tanpa harus memahami istilah statistik atau pemrograman.</td>
                   </tr>
                 </tbody>
               </table>
@@ -983,12 +979,12 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
           </div>
 
           <div className="limit-box-panel">
-            <h4 className="subblock-title"><Compass size={16} /> Keterbatasan Metodologis</h4>
+            <h4 className="subblock-title"><Compass size={16} /> Keterbatasan Penelitian</h4>
             <ul className="paparan-list compact numbered-rigor-list">
-              <li><strong>Absennya kovariat struktural:</strong> Faktor determinan eksternal seperti anomali cuaca, volume pasokan, kebijakan impor, dan musiman akhir tahun (Nataru) belum dimodelkan.</li>
-              <li><strong>Keterbatasan sampel hari besar:</strong> Hanya terdapat 3 siklus hari besar dalam data latih yang kerap berimpitan dengan musim panen.</li>
-              <li><strong>Ukuran sampel efektif kecil:</strong> Evaluasi pada periode testing dan 2026 memiliki <em>n</em><sub>efektif</sub> ≈ 9, sehingga selisih rMAE minor sulit dibedakan dari variasi acak.</li>
-              <li><strong>Heterogenitas kalibrasi interval:</strong> Interval empiris berstatus perkiraan kasar karena cakupan pada Daging Ayam dan Bawang Putih belum merata di horizon jauh.</li>
+              <li><strong>Belum memasukkan faktor luar:</strong> Pengaruh cuaca/curah hujan, jumlah pasokan antardaerah, kebijakan impor, serta lonjakan akhir tahun (Nataru) belum dihitung dalam model.</li>
+              <li><strong>Data hari besar masih terbatas:</strong> Data latih hanya mencakup 3 kali siklus hari besar keagamaan yang sering berbarengan dengan musim panen.</li>
+              <li><strong>Jumlah sampel uji efektif kecil:</strong> Pengujian pada 2025 dan 2026 memiliki sampel efektif sekitar 9 blok waktu (<em>n</em><sub>efektif</sub> ≈ 9), sehingga selisih kecil sulit dibedakan dari faktor kebetulan.</li>
+              <li><strong>Ketepatan rentang berbeda tiap komoditas:</strong> Rentang perkiraan bersifat panduan kasar karena cakupannya untuk Daging Ayam dan Bawang Putih terlalu sempit pada jangka 1–3 bulan.</li>
             </ul>
           </div>
         </div>
@@ -1002,18 +998,18 @@ export default function ModelOverviewPage({ onTryDemo, onBackToHome }) {
           <div className="conclusion-panel">
             <h4 className="subblock-title"><CheckCircle2 size={16} /> Kesimpulan Penelitian</h4>
             <ul className="paparan-list">
-              <li>Berhasil mengimplementasikan <em>pipeline end-to-end</em> yang bebas kebocoran data dari data mentah PIHPS hingga aplikasi web produksi berbasis Flask dan React (terverifikasi 24 pengujian otomatis).</li>
-              <li>Pada horizon pendek (5 dan 22 hari kerja), performa prediksi titik model SARIMAX/ARIMA <strong>secara statistik setara dengan naive baseline</strong>.</li>
-              <li>Kontribusi utama sistem terletak pada proyeksi <strong>reversi rata-rata jangka menengah komoditas cabai</strong>, konsistensi arah hari besar (11/12), dan penyajian <strong>interval ketidakpastian empiris serta galat P90</strong>.</li>
+              <li>Sistem berhasil dibangun secara utuh tanpa kebocoran data, mulai dari data mentah PIHPS hingga aplikasi web Flask dan React (lolos 24 pengujian otomatis).</li>
+              <li>Untuk prediksi jangka pendek (5 dan 22 hari kerja), ketepatan angka prediksi model SARIMAX/ARIMA <strong>secara statistik setara dengan patokan sederhana (naive)</strong>.</li>
+              <li>Nilai tambah utama penelitian ini ada pada <strong>perkiraan arah kembali ke rata-rata untuk cabai jangka menengah</strong>, konsistensi pola arah hari besar (11 dari 12), dan penyajian <strong>rentang perkiraan serta risiko galat P90</strong>.</li>
             </ul>
           </div>
 
           <div className="future-panel">
-            <h4 className="subblock-title"><TrendingUp size={16} /> Agenda Pengembangan Lanjutan</h4>
+            <h4 className="subblock-title"><TrendingUp size={16} /> Saran Pengembangan ke Depan</h4>
             <ul className="paparan-list">
-              <li>Integrasi variabel eksogen fundamental seperti <strong>data meteorologi/curah hujan, volume pasokan antar-daerah, dan indikator periode Nataru</strong>.</li>
-              <li>Ekspansi rentang data historis multi-tahun untuk meningkatkan kekuatan uji statistik terhadap efek kalender tahunan.</li>
-              <li>Pemodelan volatilitas dinamis (misalnya model klaster varians GARCH atau stratifikasi khusus hari Senin) untuk memperbaiki kalibrasi interval Daging Ayam dan Bawang Putih.</li>
+              <li>Menambahkan faktor pemicu nyata dari luar data harga, seperti <strong>data cuaca/curah hujan, jumlah pasokan antardaerah, dan penanda periode Natal/Tahun Baru</strong>.</li>
+              <li>Memperpanjang rentang data historis selama lebih banyak tahun agar pengujian dampak hari besar lebih kuat secara statistik.</li>
+              <li>Menerapkan metode penghitung volatilitas dinamis (misalnya model klaster varians <strong>GARCH</strong> atau pemisahan khusus hari Senin) guna memperbaiki lebar rentang Daging Ayam dan Bawang Putih.</li>
             </ul>
           </div>
         </div>

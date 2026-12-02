@@ -350,12 +350,12 @@ export default function App() {
           <div className="hero-text-block">
             <h1 className="market-title">
               {activePage === 'paparan'
-                ? 'Metodologi & Evaluasi Model SARIMAX'
+                ? 'Ringkasan Penelitian & Cara Kerja Model SARIMAX'
                 : 'Papan Pantauan & Prediksi Harga Pangan'}
             </h1>
             <p className="market-subtitle">
               {activePage === 'paparan'
-                ? 'Kerangka konseptual, metodologi peramalan deret waktu, validasi empiris, dan arsitektur sistem.'
+                ? 'Penjelasan sederhana mengenai latar masalah, cara kerja model prediksi, hasil pengujian, dan alur sistem.'
                 : 'Harga pangan harian Kota Padang (PIHPS) dan perkiraan ke depan.'}
             </p>
             {meta?.data_terakhir && (
